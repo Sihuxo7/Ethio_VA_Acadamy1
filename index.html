@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethio VA Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+html{
+  scroll-behavior:smooth;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Inter;
+}
+
+body{
+  background:#050814;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND */
+.bg{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(circle at 20% 20%, #1e3a8a55, transparent 40%),
+    radial-gradient(circle at 80% 30%, #2563eb33, transparent 40%),
+    radial-gradient(circle at 50% 80%, #10b98122, transparent 40%);
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 70px;
+  background:rgba(10,15,30,0.4);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  z-index:100;
+}
+
+.logo{
+  font-weight:800;
+  color:#60a5fa;
+}
+
+.nav-links{
+  display:flex;
+  gap:20px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:white;
+  opacity:0.7;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  opacity:1;
+}
+
+/* HAMBURGER */
+.menu{
+  display:none;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero-box{
+  max-width:850px;
+  padding:60px 40px;
+  border-radius:24px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(25px);
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+.hero h1{
+  font-size:3rem;
+}
+
+.hero p{
+  margin-top:15px;
+  opacity:0.8;
+}
+
+.btn{
+  margin-top:20px;
+  padding:12px 20px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.primary{background:#2563eb;color:white;}
+.secondary{background:transparent;border:1px solid white;color:white;}
+
+/* SECTIONS */
+section{
+  padding:100px 20px;
+  text-align:center;
+}
+
+h2{
+  margin-bottom:40px;
+}
+
+/* ROADMAP */
+.roadmap{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.week{
+  background:rgba(255,255,255,0.05);
+  padding:20px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,0.1);
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.week:hover{
+  transform:translateY(-8px);
+  border-color:#2563eb;
+}
+
+.week h3{
+  color:#60a5fa;
+}
+
+/* CONTACT */
+.contact{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+input,textarea{
+  width:80%;
+  max-width:500px;
+  padding:12px;
+  margin:8px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.05);
+  color:white;
+}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  align-items:center;
+  justify-content:center;
+}
+
+.modal-box{
+  width:320px;
+  padding:25px;
+  background:#0b1220;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+/* RESPONSIVE NAV */
+@media(max-width:768px){
+
+  nav{
+    padding:18px 20px;
+  }
+
+  .menu{
+    display:block;
+  }
+
+  .nav-links{
+    position:absolute;
+    top:70px;
+    right:20px;
+    flex-direction:column;
+    background:rgba(10,15,30,0.95);
+    padding:15px;
+    border-radius:12px;
+    display:none;
+    width:180px;
+  }
+
+  .nav-links.show{
+    display:flex;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Ethio VA Academy</div>
+
+  <div class="menu" onclick="toggleMenu()">☰</div>
+
+  <div class="nav-links" id="nav">
+    <a href="#">Home</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-box">
+    <h1>Become a High-Income Virtual Assistant in 30 Days</h1>
+    <p>Learn remote skills and start working with global clients earning in USD.</p>
+
+    <!-- ENROLL → TELEGRAM -->
+    <a href="https://t.me/YOUR_TELEGRAM_USERNAME?text=Hi%20I%20want%20to%20enroll%20in%20Ethio%20VA%20Academy"
+       target="_blank"
+       style="text-decoration:none;">
+      <button class="btn primary">Enroll Now</button>
+    </a>
+
+    <!-- VIEW ROADMAP SCROLL -->
+    <button class="btn secondary"
+      onclick="document.getElementById('roadmap').scrollIntoView({behavior:'smooth'})">
+      View Roadmap
+    </button>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+<h2>4 Week Roadmap</h2>
+
+<div class="roadmap">
+
+<div class="week" onclick="openModal('Week 1','What is a Virtual Assistant, Professional mindset & remote work basics,Email setup & communication , Google Workspace (Docs, Sheets, Drive, Calendar))">
+<h3>Week 1</h3>
+<p>Foundation</p>
+</div>
+
+<div class="week" onclick="openModal('Week 2','Calendar Management, Admin Work, Communication')">
+<h3>Week 2</h3>
+<p>Admin Skills</p>
+</div>
+
+<div class="week" onclick="openModal('Week 3','Email & inbox management,Calendar scheduling , Data entry & research, Customer support & meeting notes')">
+<h3>Week 3</h3>
+<p>Productivity</p>
+</div>
+
+<div class="week" onclick="openModal('Week 4',' ChatGPT for VA tasks, Canva design basics, Automation basics (Zapier intro), Job Hunting')">
+<h3>Week 4</h3>
+<p>Career Launch</p>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section>
+<h2>Contact Us</h2>
+
+<div class="contact">
+<input placeholder="Name">
+<input placeholder="Email">
+<textarea placeholder="Message"></textarea>
+</div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3 id="title"></h3>
+    <p id="desc"></p>
+    <br>
+    <a href="https://t.me/VA_Support_Team" style="color:#60a5fa">
+      Chat on Telegram
+    </a>
+  </div>
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById("nav").classList.toggle("show");
+}
+
+function openModal(t,d){
+  document.getElementById("modal").style.display="flex";
+  document.getElementById("title").innerText=t;
+  document.getElementById("desc").innerText=d;
+}
+
+document.getElementById("modal").onclick=function(){
+  this.style.display="none";
+}
+</script>
+
+</body>
+</html>
